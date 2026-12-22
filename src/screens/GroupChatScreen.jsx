@@ -42,7 +42,7 @@ export default function GroupChatScreen({
     if (!draft.trim() && !attachPhoto) return;
     onSendMessage(group.id, {
       text: draft.trim() || (attachPhoto ? 'Shared study notes' : ''),
-      image: attachPhoto ? '/images/physics-notes.jpg' : null,
+      image: attachPhoto ? `${import.meta.env.BASE_URL}images/physics-notes.jpg` : null,
     });
     setDraft('');
     setAttachPhoto(false);
