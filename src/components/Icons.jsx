@@ -19,7 +19,7 @@ export function RegainLogo({ size = 32, darkText = true }) {
           width: size,
           height: size,
           borderRadius: '9999px',
-          backgroundColor: 'var(--accent-primary)',
+          backgroundColor: '#244032',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -39,7 +39,7 @@ export function RegainLogo({ size = 32, darkText = true }) {
           />
           <path
             d="M4.5 19.5C6.8 15.5 10.5 12 15.5 9.2"
-            stroke="var(--accent-primary)"
+            stroke="#244032"
             strokeWidth="1.6"
             strokeLinecap="round"
           />
@@ -51,31 +51,12 @@ export function RegainLogo({ size = 32, darkText = true }) {
           fontSize: '19px',
           fontWeight: 600,
           letterSpacing: '-0.01em',
-          color: darkText ? 'var(--ink-primary)' : '#FFFFFF',
+          color: darkText ? '#181E1A' : '#FFFFFF',
         }}
       >
         Regain
       </span>
     </div>
-  );
-}
-
-export function ThemeTriggerButton({ bgHex, onClick, dark = false }) {
-  return (
-    <button
-      type="button"
-      className={`theme-trigger-btn ${dark ? 'theme-trigger-btn--dark' : ''}`}
-      onClick={onClick}
-      aria-label="Change background color and font style"
-      title="Change background color & font style"
-    >
-      <span
-        className="theme-dot-swatch"
-        style={{ backgroundColor: bgHex }}
-        aria-hidden="true"
-      />
-      <span>Aa</span>
-    </button>
   );
 }
 
@@ -99,7 +80,7 @@ export function SqrtIcon({ size = 20, color = 'currentColor' }) {
   );
 }
 
-export function SubjectIcon({ icon, size = 20, color = 'var(--accent-primary)' }) {
+export function SubjectIcon({ icon, size = 20, color = '#244032' }) {
   switch (icon) {
     case 'atom':
       return <Atom size={size} color={color} strokeWidth={1.9} />;
@@ -158,13 +139,13 @@ export function Avatar({
           height: '100%',
           borderRadius: '9999px',
           overflow: 'hidden',
-          backgroundColor: 'var(--bg-cream-deep)',
+          backgroundColor: '#E3E0D4',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
           fontSize: size * 0.34,
           fontWeight: 600,
-          color: 'var(--ink-primary)',
+          color: '#244032',
         }}
       >
         {src ? (
@@ -190,7 +171,7 @@ export function Avatar({
             height: Math.max(10, Math.round(size * 0.27)),
             borderRadius: '9999px',
             backgroundColor: statusColors[status] || '#C6C2B7',
-            border: '2px solid var(--bg-card)',
+            border: '2px solid #FFFFFF',
           }}
         />
       )}
@@ -208,10 +189,10 @@ export function BackButton({ onClick, dark = false }) {
         width: 40,
         height: 40,
         borderRadius: '9999px',
-        border: dark ? '1px solid rgba(255,255,255,0.14)' : '1px solid var(--border-subtle)',
-        backgroundColor: dark ? 'rgba(255,255,255,0.08)' : 'var(--bg-card)',
+        border: dark ? '1px solid rgba(255,255,255,0.14)' : '1px solid rgba(24,30,26,0.06)',
+        backgroundColor: dark ? 'rgba(255,255,255,0.08)' : '#FFFFFF',
         boxShadow: dark ? 'none' : '0 2px 10px rgba(24,30,26,0.06)',
-        color: dark ? '#FFFFFF' : 'var(--ink-primary)',
+        color: dark ? '#FFFFFF' : '#181E1A',
       }}
     >
       <ArrowLeft size={18} strokeWidth={2} />

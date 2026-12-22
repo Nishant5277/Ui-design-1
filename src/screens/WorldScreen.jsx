@@ -9,7 +9,7 @@ import {
   X,
   Play,
 } from 'lucide-react';
-import { RegainLogo, Avatar, ThemeTriggerButton } from '../components/Icons';
+import { RegainLogo, Avatar } from '../components/Icons';
 import {
   MoleculeVideoThumbnail,
   WhiteboardIllustration,
@@ -27,8 +27,6 @@ export default function WorldScreen({
   onCreatePost,
   onOpenProfile,
   onShowToast,
-  bgHex,
-  onOpenThemeModal,
 }) {
   const [activeTab, setActiveTab] = useState('For You');
   const [selectedFriend, setSelectedFriend] = useState(null);
@@ -70,16 +68,13 @@ export default function WorldScreen({
         {/* Header */}
         <header className="flex items-center justify-between" style={{ marginBottom: 20 }}>
           <RegainLogo size={32} />
-          <div className="flex items-center gap-2">
-            <ThemeTriggerButton bgHex={bgHex} onClick={onOpenThemeModal} />
-            <Avatar
-              src={user.avatar}
-              name={user.name}
-              size={38}
-              ringColor="var(--bg-cream-deep)"
-              onClick={onOpenProfile}
-            />
-          </div>
+          <Avatar
+            src={user.avatar}
+            name={user.name}
+            size={38}
+            ringColor="#DDD8C8"
+            onClick={onOpenProfile}
+          />
         </header>
 
         {/* World Title */}
@@ -93,7 +88,7 @@ export default function WorldScreen({
                 backgroundColor: '#67C992',
               }}
             />
-            <span className="tracking-label" style={{ color: 'var(--ink-500)' }}>
+            <span className="tracking-label" style={{ color: '#6E746E' }}>
               12,480 STUDYING RIGHT NOW
             </span>
           </div>
@@ -104,7 +99,7 @@ export default function WorldScreen({
               fontWeight: 500,
               letterSpacing: '-0.02em',
               margin: 0,
-              color: 'var(--ink-900)',
+              color: '#181E1A',
             }}
           >
             World
@@ -115,7 +110,7 @@ export default function WorldScreen({
         <div
           className="flex items-center gap-6"
           style={{
-            borderBottom: '1px solid var(--border-subtle)',
+            borderBottom: '1px solid rgba(24,30,26,0.08)',
             marginBottom: 20,
           }}
         >
@@ -130,8 +125,8 @@ export default function WorldScreen({
                   padding: '10px 0',
                   fontSize: 14,
                   fontWeight: active ? 600 : 500,
-                  color: active ? 'var(--ink-900)' : 'var(--ink-400)',
-                  borderBottom: active ? '2px solid var(--accent-active-text)' : '2px solid transparent',
+                  color: active ? '#181E1A' : '#8A8E88',
+                  borderBottom: active ? '2px solid #244032' : '2px solid transparent',
                   marginBottom: -1,
                 }}
               >
@@ -146,11 +141,11 @@ export default function WorldScreen({
           <div className="flex items-baseline justify-between" style={{ marginBottom: 12 }}>
             <h2
               className="font-serif-display"
-              style={{ fontSize: 19, fontWeight: 500, margin: 0, color: 'var(--ink-900)' }}
+              style={{ fontSize: 19, fontWeight: 500, margin: 0, color: '#181E1A' }}
             >
               Studying now
             </h2>
-            <span className="tracking-label" style={{ color: 'var(--ink-500)', fontSize: 10 }}>
+            <span className="tracking-label" style={{ color: '#7B807A', fontSize: 10 }}>
               {friends.length} FRIENDS
             </span>
           </div>
@@ -170,9 +165,9 @@ export default function WorldScreen({
                   src={friend.avatar}
                   name={friend.name}
                   size={56}
-                  ringColor={friend.status === 'studying' ? '#4EAD7D' : 'var(--border-strong)'}
+                  ringColor={friend.status === 'studying' ? '#4EAD7D' : '#D5D0C3'}
                 />
-                <span style={{ fontSize: 11.5, color: 'var(--ink-700)', fontWeight: 500 }}>
+                <span style={{ fontSize: 11.5, color: '#3E4540', fontWeight: 500 }}>
                   {friend.firstName}
                 </span>
               </button>
@@ -196,10 +191,10 @@ export default function WorldScreen({
                 <div className="flex items-center gap-3">
                   <Avatar src={post.avatar} name={post.authorName} size={38} />
                   <div>
-                    <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--ink-900)' }}>
+                    <div style={{ fontSize: 14, fontWeight: 600, color: '#181E1A' }}>
                       {post.authorName}
                     </div>
-                    <div style={{ fontSize: 11.5, color: 'var(--ink-500)', marginTop: 1 }}>
+                    <div style={{ fontSize: 11.5, color: '#7B807A', marginTop: 1 }}>
                       {post.timeAgo} · {post.subject}
                     </div>
                   </div>
@@ -208,7 +203,7 @@ export default function WorldScreen({
                   onClick={() => onShowToast(`Post options for ${post.authorName}`)}
                   aria-label="Post options"
                   className="btn-press border-none bg-transparent"
-                  style={{ color: 'var(--ink-400)', padding: 4 }}
+                  style={{ color: '#8A8E88', padding: 4 }}
                 >
                   <MoreHorizontal size={18} />
                 </button>
@@ -219,7 +214,7 @@ export default function WorldScreen({
                 style={{
                   fontSize: 14,
                   lineHeight: 1.5,
-                  color: 'var(--ink-700)',
+                  color: '#222824',
                   margin: '0 0 14px 0',
                 }}
               >
@@ -264,10 +259,10 @@ export default function WorldScreen({
                       <Play size={11} fill="#FFFFFF" color="#FFFFFF" />
                     </div>
                     <div>
-                      <div style={{ fontSize: 13.5, fontWeight: 600, color: 'var(--ink-900)' }}>
+                      <div style={{ fontSize: 13.5, fontWeight: 600, color: '#181E1A' }}>
                         {post.videoTitle}
                       </div>
-                      <div style={{ fontSize: 11.5, color: 'var(--ink-500)' }}>
+                      <div style={{ fontSize: 11.5, color: '#7B807A' }}>
                         {post.videoChannel}
                       </div>
                     </div>
@@ -279,7 +274,7 @@ export default function WorldScreen({
                 <div
                   className="grid grid-cols-3"
                   style={{
-                    backgroundColor: 'var(--surface-chip)',
+                    backgroundColor: '#F5F2EA',
                     borderRadius: 16,
                     padding: '16px 10px',
                     marginBottom: 14,
@@ -288,13 +283,13 @@ export default function WorldScreen({
                   <div className="text-center">
                     <div
                       className="font-serif-display"
-                      style={{ fontSize: 22, fontWeight: 600, color: 'var(--ink-900)' }}
+                      style={{ fontSize: 22, fontWeight: 600, color: '#181E1A' }}
                     >
                       {post.streakData.days}
                     </div>
                     <div
                       className="tracking-label"
-                      style={{ fontSize: 8.5, color: 'var(--ink-500)', marginTop: 4 }}
+                      style={{ fontSize: 8.5, color: '#7B807A', marginTop: 4 }}
                     >
                       DAY STREAK
                     </div>
@@ -302,19 +297,19 @@ export default function WorldScreen({
                   <div
                     className="text-center"
                     style={{
-                      borderLeft: '1px solid var(--border-subtle)',
-                      borderRight: '1px solid var(--border-subtle)',
+                      borderLeft: '1px solid rgba(24,30,26,0.08)',
+                      borderRight: '1px solid rgba(24,30,26,0.08)',
                     }}
                   >
                     <div
                       className="font-serif-display"
-                      style={{ fontSize: 22, fontWeight: 600, color: 'var(--ink-900)' }}
+                      style={{ fontSize: 22, fontWeight: 600, color: '#181E1A' }}
                     >
                       {post.streakData.yesterday}
                     </div>
                     <div
                       className="tracking-label"
-                      style={{ fontSize: 8.5, color: 'var(--ink-500)', marginTop: 4 }}
+                      style={{ fontSize: 8.5, color: '#7B807A', marginTop: 4 }}
                     >
                       YESTERDAY
                     </div>
@@ -322,13 +317,13 @@ export default function WorldScreen({
                   <div className="text-center">
                     <div
                       className="font-serif-display"
-                      style={{ fontSize: 21, fontWeight: 600, color: 'var(--ink-900)' }}
+                      style={{ fontSize: 21, fontWeight: 600, color: '#181E1A' }}
                     >
                       {post.streakData.topSubject}
                     </div>
                     <div
                       className="tracking-label"
-                      style={{ fontSize: 8.5, color: 'var(--ink-500)', marginTop: 4 }}
+                      style={{ fontSize: 8.5, color: '#7B807A', marginTop: 4 }}
                     >
                       TOP SUBJECT
                     </div>
@@ -346,19 +341,19 @@ export default function WorldScreen({
               <div
                 style={{
                   height: 1,
-                  backgroundColor: 'var(--border-subtle)',
+                  backgroundColor: 'rgba(24,30,26,0.06)',
                   marginBottom: 12,
                 }}
               />
 
               {/* Action Bar */}
-              <div className="flex items-center justify-between" style={{ color: 'var(--ink-500)' }}>
+              <div className="flex items-center justify-between" style={{ color: '#6E746E' }}>
                 <div className="flex items-center gap-5">
                   <button
                     onClick={() => onToggleLike(post.id)}
                     className="btn-press flex items-center gap-1.5 border-none bg-transparent"
                     style={{
-                      color: post.liked ? '#C84B3C' : 'var(--ink-500)',
+                      color: post.liked ? '#C84B3C' : '#6E746E',
                       fontSize: 13,
                       fontWeight: 500,
                       padding: 0,
@@ -367,7 +362,7 @@ export default function WorldScreen({
                     <Heart
                       size={17}
                       fill={post.liked ? '#C84B3C' : 'none'}
-                      color={post.liked ? '#C84B3C' : 'var(--ink-500)'}
+                      color={post.liked ? '#C84B3C' : '#6E746E'}
                     />
                     {post.likes}
                   </button>
@@ -375,7 +370,7 @@ export default function WorldScreen({
                   <button
                     onClick={() => setCommentPostId(post.id)}
                     className="btn-press flex items-center gap-1.5 border-none bg-transparent"
-                    style={{ color: 'var(--ink-500)', fontSize: 13, fontWeight: 500, padding: 0 }}
+                    style={{ color: '#6E746E', fontSize: 13, fontWeight: 500, padding: 0 }}
                   >
                     <MessageCircle size={17} />
                     {post.commentCount}
@@ -387,7 +382,7 @@ export default function WorldScreen({
                       onShowToast(`Shared ${post.authorName}'s post link`);
                     }}
                     className="btn-press flex items-center gap-1.5 border-none bg-transparent"
-                    style={{ color: 'var(--ink-500)', fontSize: 13, fontWeight: 500, padding: 0 }}
+                    style={{ color: '#6E746E', fontSize: 13, fontWeight: 500, padding: 0 }}
                   >
                     <Send size={16} />
                     Share
@@ -401,12 +396,12 @@ export default function WorldScreen({
                   }}
                   aria-label="Bookmark post"
                   className="btn-press border-none bg-transparent"
-                  style={{ color: post.saved ? 'var(--accent-active-text)' : 'var(--ink-500)', padding: 2 }}
+                  style={{ color: post.saved ? '#244032' : '#6E746E', padding: 2 }}
                 >
                   <Bookmark
                     size={17}
-                    fill={post.saved ? 'var(--accent-active-text)' : 'none'}
-                    color={post.saved ? 'var(--accent-active-text)' : 'var(--ink-500)'}
+                    fill={post.saved ? '#244032' : 'none'}
+                    color={post.saved ? '#244032' : '#6E746E'}
                   />
                 </button>
               </div>
@@ -416,7 +411,7 @@ export default function WorldScreen({
 
         <p
           className="tracking-label text-center"
-          style={{ color: 'var(--ink-400)', margin: '28px 0 8px' }}
+          style={{ color: '#9C9F99', margin: '28px 0 8px' }}
         >
           YOU’RE ALL CAUGHT UP
         </p>
@@ -432,14 +427,14 @@ export default function WorldScreen({
           className="btn-press inline-flex items-center gap-2"
           style={{
             pointerEvents: 'auto',
-            backgroundColor: 'var(--accent-primary)',
+            backgroundColor: '#244032',
             color: '#FFFFFF',
             padding: '13px 22px',
             borderRadius: 16,
             fontSize: 11.5,
             fontWeight: 600,
             letterSpacing: '0.13em',
-            border: '2.5px solid var(--bg-cream)',
+            border: '2.5px solid #F6F4EC',
             boxShadow: '0 10px 26px rgba(20, 39, 29, 0.28)',
           }}
         >
@@ -458,8 +453,7 @@ export default function WorldScreen({
           <div
             className="w-full animate-slide-up"
             style={{
-              backgroundColor: 'var(--bg-cream)',
-              color: 'var(--ink-900)',
+              backgroundColor: '#F6F4EC',
               borderTopLeftRadius: 28,
               borderTopRightRadius: 28,
               padding: '20px 22px 26px',
@@ -478,7 +472,7 @@ export default function WorldScreen({
                   <h3 className="font-serif-display" style={{ fontSize: 21, margin: 0 }}>
                     {selectedFriend.name}
                   </h3>
-                  <p style={{ fontSize: 13, color: '#4EAD7D', margin: '3px 0 0 0' }}>
+                  <p style={{ fontSize: 13, color: '#2E6F4E', margin: '3px 0 0 0' }}>
                     {selectedFriend.status === 'studying'
                       ? `Studying ${selectedFriend.subjectName} · ${formatMinutesCompact(
                           selectedFriend.focusedMinutes
@@ -494,8 +488,7 @@ export default function WorldScreen({
                   width: 34,
                   height: 34,
                   borderRadius: '9999px',
-                  backgroundColor: 'var(--bg-cream-deep)',
-                  color: 'var(--ink-900)',
+                  backgroundColor: '#E8E4D8',
                 }}
               >
                 <X size={17} />
@@ -508,7 +501,7 @@ export default function WorldScreen({
               }}
               className="btn-press w-full border-none"
               style={{
-                backgroundColor: 'var(--accent-primary)',
+                backgroundColor: '#244032',
                 color: '#FFFFFF',
                 padding: '13px',
                 borderRadius: 9999,
@@ -532,8 +525,7 @@ export default function WorldScreen({
           <div
             className="w-full animate-slide-up"
             style={{
-              backgroundColor: 'var(--bg-cream)',
-              color: 'var(--ink-900)',
+              backgroundColor: '#F6F4EC',
               borderTopLeftRadius: 28,
               borderTopRightRadius: 28,
               padding: '20px 22px 24px',
@@ -554,8 +546,7 @@ export default function WorldScreen({
                   width: 34,
                   height: 34,
                   borderRadius: '9999px',
-                  backgroundColor: 'var(--bg-cream-deep)',
-                  color: 'var(--ink-900)',
+                  backgroundColor: '#E8E4D8',
                 }}
               >
                 <X size={17} />
@@ -572,7 +563,7 @@ export default function WorldScreen({
                   <div style={{ fontSize: 12.5, fontWeight: 600, marginBottom: 3 }}>
                     {c.author}
                   </div>
-                  <div style={{ fontSize: 13.5, color: 'var(--ink-700)' }}>{c.text}</div>
+                  <div style={{ fontSize: 13.5, color: '#2B312D' }}>{c.text}</div>
                 </div>
               ))}
             </div>
@@ -585,9 +576,8 @@ export default function WorldScreen({
                 placeholder="Write an encouraging comment..."
                 className="flex-1 outline-none"
                 style={{
-                  backgroundColor: 'var(--surface-white)',
-                  color: 'var(--ink-900)',
-                  border: '1px solid var(--border-strong)',
+                  backgroundColor: '#FFFFFF',
+                  border: '1px solid rgba(24,30,26,0.1)',
                   borderRadius: 9999,
                   padding: '11px 16px',
                   fontSize: 13.5,
@@ -597,7 +587,7 @@ export default function WorldScreen({
                 type="submit"
                 className="btn-press border-none"
                 style={{
-                  backgroundColor: 'var(--accent-primary)',
+                  backgroundColor: '#244032',
                   color: '#FFFFFF',
                   borderRadius: 9999,
                   padding: '0 18px',
@@ -663,8 +653,7 @@ export default function WorldScreen({
             onSubmit={handleSubmitPost}
             className="w-full animate-slide-up"
             style={{
-              backgroundColor: 'var(--bg-cream)',
-              color: 'var(--ink-900)',
+              backgroundColor: '#F6F4EC',
               borderTopLeftRadius: 28,
               borderTopRightRadius: 28,
               padding: '20px 22px 26px',
@@ -673,7 +662,7 @@ export default function WorldScreen({
           >
             <div className="flex items-center justify-between" style={{ marginBottom: 14 }}>
               <div>
-                <p className="tracking-label" style={{ color: 'var(--ink-500)', margin: '0 0 4px 0' }}>
+                <p className="tracking-label" style={{ color: '#6E746E', margin: '0 0 4px 0' }}>
                   SHARE WITH WORLD
                 </p>
                 <h3 className="font-serif-display" style={{ fontSize: 22, margin: 0 }}>
@@ -688,8 +677,7 @@ export default function WorldScreen({
                   width: 34,
                   height: 34,
                   borderRadius: '9999px',
-                  backgroundColor: 'var(--bg-cream-deep)',
-                  color: 'var(--ink-900)',
+                  backgroundColor: '#E8E4D8',
                 }}
               >
                 <X size={17} />
@@ -708,8 +696,8 @@ export default function WorldScreen({
                     style={{
                       padding: '8px 13px',
                       borderRadius: 9999,
-                      backgroundColor: active ? 'var(--accent-primary)' : 'var(--surface-white)',
-                      color: active ? '#FFFFFF' : 'var(--ink-500)',
+                      backgroundColor: active ? '#244032' : '#FFFFFF',
+                      color: active ? '#FFFFFF' : '#5A615C',
                       fontSize: 12.5,
                       fontWeight: 500,
                     }}
@@ -728,12 +716,12 @@ export default function WorldScreen({
               placeholder="What clicked in your study session today?"
               className="w-full outline-none"
               style={{
-                backgroundColor: 'var(--surface-white)',
-                color: 'var(--ink-900)',
-                border: '1px solid var(--border-strong)',
+                backgroundColor: '#FFFFFF',
+                border: '1px solid rgba(24,30,26,0.1)',
                 borderRadius: 16,
                 padding: '12px 14px',
                 fontSize: 14,
+                fontFamily: 'inherit',
                 resize: 'none',
                 marginBottom: 16,
               }}
@@ -743,7 +731,7 @@ export default function WorldScreen({
               type="submit"
               className="btn-press w-full border-none"
               style={{
-                backgroundColor: 'var(--accent-primary)',
+                backgroundColor: '#244032',
                 color: '#FFFFFF',
                 padding: '14px',
                 borderRadius: 9999,

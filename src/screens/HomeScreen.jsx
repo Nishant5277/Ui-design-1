@@ -1,11 +1,6 @@
 import React, { useState } from 'react';
 import { ArrowRight, Play, X, Clock } from 'lucide-react';
-import {
-  RegainLogo,
-  SubjectIcon,
-  Avatar,
-  ThemeTriggerButton,
-} from '../components/Icons';
+import { RegainLogo, SubjectIcon, Avatar } from '../components/Icons';
 import { formatMinutesParts, formatMinutesCompact } from '../data/initialData';
 
 export default function HomeScreen({
@@ -17,8 +12,6 @@ export default function HomeScreen({
   onOpenProfile,
   activeSession,
   onResumeActiveSession,
-  bgHex,
-  onOpenThemeModal,
 }) {
   const [showAllSubjects, setShowAllSubjects] = useState(false);
   const [showFocusPicker, setShowFocusPicker] = useState(false);
@@ -40,31 +33,28 @@ export default function HomeScreen({
     <div className="relative flex-1 flex flex-col overflow-hidden">
       <div className="scroll-area" style={{ padding: '18px 20px 104px' }}>
         {/* Top Header */}
-        <header className="flex items-center justify-between gap-2" style={{ marginBottom: 24 }}>
+        <header className="flex items-center justify-between" style={{ marginBottom: 24 }}>
           <RegainLogo size={32} />
           <span
             className="tracking-label"
-            style={{ color: 'var(--ink-500)', fontSize: 10.5, fontWeight: 600 }}
+            style={{ color: '#6E746E', fontSize: 10.5, fontWeight: 600 }}
           >
             TUE, 14 OCT
           </span>
-          <div className="flex items-center gap-2">
-            <ThemeTriggerButton bgHex={bgHex} onClick={onOpenThemeModal} />
-            <Avatar
-              src={user.avatar}
-              name={user.name}
-              size={38}
-              ringColor="var(--bg-cream-deep)"
-              onClick={onOpenProfile}
-            />
-          </div>
+          <Avatar
+            src={user.avatar}
+            name={user.name}
+            size={38}
+            ringColor="#DDD8C8"
+            onClick={onOpenProfile}
+          />
         </header>
 
         {/* Greeting */}
         <section style={{ marginBottom: 22 }}>
           <p
             className="tracking-label"
-            style={{ color: 'var(--ink-500)', margin: '0 0 8px 0' }}
+            style={{ color: '#6E746E', margin: '0 0 8px 0' }}
           >
             GOOD AFTERNOON, {user.name.toUpperCase()}
           </p>
@@ -75,7 +65,7 @@ export default function HomeScreen({
               lineHeight: 1.12,
               fontWeight: 500,
               letterSpacing: '-0.02em',
-              color: 'var(--ink-900)',
+              color: '#181E1A',
               margin: 0,
             }}
           >
@@ -206,13 +196,13 @@ export default function HomeScreen({
           </div>
         </section>
 
-        {/* Active Minimized Session Banner */}
+        {/* Active Minimized Session Banner if running */}
         {activeSession && (
           <div
             onClick={onResumeActiveSession}
             className="btn-press flex items-center justify-between rounded-2xl"
             style={{
-              backgroundColor: 'var(--accent-primary)',
+              backgroundColor: '#244032',
               color: '#FFFFFF',
               padding: '11px 15px',
               marginBottom: 20,
@@ -244,14 +234,14 @@ export default function HomeScreen({
         >
           <h2
             className="font-serif-display"
-            style={{ fontSize: 23, fontWeight: 500, margin: 0, color: 'var(--ink-900)' }}
+            style={{ fontSize: 23, fontWeight: 500, margin: 0, color: '#181E1A' }}
           >
             Your Subjects
           </h2>
           <button
             onClick={() => setShowAllSubjects((v) => !v)}
             className="btn-press border-none bg-transparent tracking-label"
-            style={{ color: 'var(--ink-500)', padding: '4px 0' }}
+            style={{ color: '#5E645E', padding: '4px 0' }}
           >
             {showAllSubjects ? 'SHOW LESS' : 'SEE ALL'}
           </button>
@@ -301,7 +291,6 @@ export default function HomeScreen({
             fontSize: 11,
             fontWeight: 600,
             letterSpacing: '0.14em',
-            border: '1px solid var(--border-subtle)',
             boxShadow: '0 8px 22px rgba(24,30,26,0.22)',
           }}
         >
@@ -315,8 +304,8 @@ export default function HomeScreen({
             width: 58,
             height: 58,
             borderRadius: '9999px',
-            backgroundColor: 'var(--accent-primary)',
-            border: '3.5px solid var(--bg-cream)',
+            backgroundColor: '#244032',
+            border: '3.5px solid #F6F4EC',
             boxShadow: '0 10px 26px rgba(24, 46, 34, 0.34)',
             color: '#FFFFFF',
           }}
@@ -335,8 +324,7 @@ export default function HomeScreen({
           <div
             className="w-full animate-slide-up"
             style={{
-              backgroundColor: 'var(--bg-cream)',
-              color: 'var(--ink-900)',
+              backgroundColor: '#F6F4EC',
               borderTopLeftRadius: 28,
               borderTopRightRadius: 28,
               padding: '20px 22px 28px',
@@ -345,7 +333,7 @@ export default function HomeScreen({
           >
             <div className="flex items-center justify-between" style={{ marginBottom: 16 }}>
               <div>
-                <p className="tracking-label" style={{ color: 'var(--ink-500)', margin: '0 0 4px 0' }}>
+                <p className="tracking-label" style={{ color: '#6E746E', margin: '0 0 4px 0' }}>
                   NEW FOCUS SESSION
                 </p>
                 <h3 className="font-serif-display" style={{ fontSize: 22, margin: 0 }}>
@@ -359,8 +347,8 @@ export default function HomeScreen({
                   width: 34,
                   height: 34,
                   borderRadius: '9999px',
-                  backgroundColor: 'var(--bg-cream-deep)',
-                  color: 'var(--ink-900)',
+                  backgroundColor: '#E8E4D8',
+                  color: '#181E1A',
                 }}
               >
                 <X size={17} />
@@ -378,9 +366,9 @@ export default function HomeScreen({
                     style={{
                       padding: '10px 14px',
                       borderRadius: 14,
-                      border: active ? '1.5px solid var(--accent-primary)' : '1px solid var(--border-subtle)',
-                      backgroundColor: active ? 'var(--accent-primary)' : 'var(--surface-white)',
-                      color: active ? '#FFFFFF' : 'var(--ink-900)',
+                      border: active ? '1.5px solid #244032' : '1px solid rgba(24,30,26,0.08)',
+                      backgroundColor: active ? '#244032' : '#FFFFFF',
+                      color: active ? '#FFFFFF' : '#181E1A',
                       fontSize: 13.5,
                       fontWeight: 500,
                     }}
@@ -388,7 +376,7 @@ export default function HomeScreen({
                     <SubjectIcon
                       icon={subj.icon}
                       size={16}
-                      color={active ? '#96E0BA' : 'var(--accent-active-text)'}
+                      color={active ? '#96E0BA' : '#244032'}
                     />
                     {subj.name}
                   </button>
@@ -396,7 +384,7 @@ export default function HomeScreen({
               })}
             </div>
 
-            <p className="tracking-label" style={{ color: 'var(--ink-500)', margin: '0 0 8px 0' }}>
+            <p className="tracking-label" style={{ color: '#6E746E', margin: '0 0 8px 0' }}>
               DURATION
             </p>
             <div className="grid grid-cols-3 gap-2.5" style={{ marginBottom: 20 }}>
@@ -410,14 +398,14 @@ export default function HomeScreen({
                     style={{
                       padding: '12px 10px',
                       borderRadius: 14,
-                      border: active ? '1.5px solid var(--accent-active-text)' : '1px solid var(--border-subtle)',
-                      backgroundColor: active ? 'var(--accent-badge-soft)' : 'var(--surface-white)',
-                      color: 'var(--ink-900)',
+                      border: active ? '1.5px solid #244032' : '1px solid rgba(24,30,26,0.08)',
+                      backgroundColor: active ? '#E9EFEA' : '#FFFFFF',
+                      color: '#181E1A',
                       fontWeight: 600,
                       fontSize: 14,
                     }}
                   >
-                    <Clock size={14} color="var(--accent-active-text)" />
+                    <Clock size={14} color="#244032" />
                     {mins} min
                   </button>
                 );
@@ -431,7 +419,7 @@ export default function HomeScreen({
               }}
               className="btn-press w-full flex items-center justify-center gap-2 border-none"
               style={{
-                backgroundColor: 'var(--accent-primary)',
+                backgroundColor: '#244032',
                 color: '#FFFFFF',
                 padding: '15px 20px',
                 borderRadius: 9999,
@@ -467,12 +455,12 @@ function SubjectCard({ subject, onClick, compact = false }) {
               width: 42,
               height: 42,
               borderRadius: 13,
-              backgroundColor: 'var(--accent-badge-soft)',
+              backgroundColor: subject.badgeBg,
             }}
           >
-            <SubjectIcon icon={subject.icon} size={20} color="var(--accent-active-text)" />
+            <SubjectIcon icon={subject.icon} size={20} color="#244032" />
           </div>
-          <ArrowRight size={16} color="var(--ink-400)" />
+          <ArrowRight size={16} color="#8D928B" />
         </div>
 
         <h3
@@ -481,22 +469,22 @@ function SubjectCard({ subject, onClick, compact = false }) {
             fontSize: compact ? 20 : 23,
             fontWeight: 500,
             margin: '0 0 4px 0',
-            color: 'var(--ink-900)',
+            color: '#181E1A',
           }}
         >
           {subject.name}
         </h3>
-        <p style={{ fontSize: 13, color: 'var(--ink-500)', margin: '0 0 18px 0' }}>
+        <p style={{ fontSize: 13, color: '#6E746E', margin: '0 0 18px 0' }}>
           {formatMinutesCompact(subject.todayMinutes)} today
         </p>
       </div>
 
       <div>
         <div className="flex items-center justify-between" style={{ marginBottom: 7 }}>
-          <span className="tracking-label" style={{ fontSize: 9.5, color: 'var(--ink-500)' }}>
+          <span className="tracking-label" style={{ fontSize: 9.5, color: '#7B807A' }}>
             PROGRESS
           </span>
-          <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--ink-900)' }}>
+          <span style={{ fontSize: 12, fontWeight: 600, color: '#181E1A' }}>
             {subject.progress}%
           </span>
         </div>
@@ -505,7 +493,7 @@ function SubjectCard({ subject, onClick, compact = false }) {
             width: '100%',
             height: 4,
             borderRadius: 9999,
-            backgroundColor: 'var(--track-muted)',
+            backgroundColor: '#ECE9DF',
             overflow: 'hidden',
           }}
         >
@@ -514,7 +502,7 @@ function SubjectCard({ subject, onClick, compact = false }) {
               width: `${subject.progress}%`,
               height: '100%',
               borderRadius: 9999,
-              backgroundColor: 'var(--accent-active-text)',
+              backgroundColor: '#244032',
             }}
           />
         </div>

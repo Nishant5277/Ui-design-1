@@ -10,7 +10,7 @@ import {
   Send,
   X,
 } from 'lucide-react';
-import { Avatar, ThemeTriggerButton } from '../components/Icons';
+import { Avatar } from '../components/Icons';
 
 const AMBIENT_PARTICLES = [
   { top: '34%', left: '54%', size: 4, delay: '0s' },
@@ -58,8 +58,6 @@ export default function FocusSessionScreen({
   onTogglePause,
   onToggleStrictMode,
   onEndSession,
-  bgHex,
-  onOpenThemeModal,
 }) {
   const [showAI, setShowAI] = useState(false);
   const [aiMessages, setAiMessages] = useState([
@@ -150,24 +148,21 @@ export default function FocusSessionScreen({
           FOCUS SESSION
         </span>
 
-        <div className="flex items-center gap-1.5">
-          <ThemeTriggerButton bgHex={bgHex} onClick={onOpenThemeModal} dark />
-          <button
-            onClick={() => setShowAI(true)}
-            aria-label="AI Doubt Assistant"
-            className="btn-press flex items-center justify-center"
-            style={{
-              width: 38,
-              height: 38,
-              borderRadius: '9999px',
-              backgroundColor: 'rgba(255,255,255,0.08)',
-              border: '1px solid rgba(255,255,255,0.1)',
-              color: '#96E0BA',
-            }}
-          >
-            <Wand2 size={16} />
-          </button>
-        </div>
+        <button
+          onClick={() => setShowAI(true)}
+          aria-label="AI Doubt Assistant"
+          className="btn-press flex items-center justify-center"
+          style={{
+            width: 40,
+            height: 40,
+            borderRadius: '9999px',
+            backgroundColor: 'rgba(255,255,255,0.08)',
+            border: '1px solid rgba(255,255,255,0.1)',
+            color: '#96E0BA',
+          }}
+        >
+          <Wand2 size={17} />
+        </button>
       </header>
 
       {/* Live Friends Focusing Pill */}
@@ -268,7 +263,7 @@ export default function FocusSessionScreen({
             <div
               className="font-serif-display"
               style={{
-                fontSize: 58,
+                fontSize: 60,
                 fontWeight: 500,
                 lineHeight: 1,
                 letterSpacing: '-0.02em',

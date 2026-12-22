@@ -13,16 +13,15 @@ export default function BottomNav({ activeTab, onSelectTab }) {
   return (
     <nav
       style={{
-        backgroundColor: 'var(--surface-nav)',
+        backgroundColor: 'rgba(255, 255, 255, 0.96)',
         backdropFilter: 'blur(12px)',
-        borderTop: '1px solid var(--border-subtle)',
+        borderTop: '1px solid rgba(24, 30, 26, 0.07)',
         padding: '10px 10px 14px',
         display: 'grid',
         gridTemplateColumns: 'repeat(5, 1fr)',
         alignItems: 'center',
         zIndex: 30,
         flexShrink: 0,
-        transition: 'background-color 0.28s ease',
       }}
     >
       {NAV_ITEMS.map(({ id, label, Icon }) => {
@@ -34,13 +33,13 @@ export default function BottomNav({ activeTab, onSelectTab }) {
             className="btn-press flex flex-col items-center justify-center gap-1 border-none bg-transparent"
             style={{
               padding: '4px 0',
-              color: active ? 'var(--accent-active-text)' : 'var(--ink-400)',
+              color: active ? '#244032' : '#8A8E88',
             }}
           >
             <Icon
               size={21}
               strokeWidth={active ? 2.25 : 1.75}
-              fill={active && id === 'home' ? 'var(--accent-active-text)' : 'none'}
+              fill={active && id === 'home' ? '#244032' : 'none'}
             />
             <span
               style={{

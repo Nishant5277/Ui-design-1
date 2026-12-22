@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback, useMemo } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import {
   INITIAL_USER,
   INITIAL_SUBJECTS,
@@ -7,16 +7,7 @@ import {
   INITIAL_STATS_DAYS,
   INITIAL_POSTS,
 } from './data/initialData';
-import {
-  DEFAULT_BG_HEX,
-  DEFAULT_FONT_ID,
-  BG_PRESETS,
-  FONT_PRESETS,
-  buildThemeVars,
-  loadGoogleFontIfNeeded,
-} from './utils/themeEngine';
 import BottomNav from './components/BottomNav';
-import ThemeStyleModal from './components/ThemeStyleModal';
 import HomeScreen from './screens/HomeScreen';
 import SubjectDetailScreen from './screens/SubjectDetailScreen';
 import GroupsScreen from './screens/GroupsScreen';
@@ -26,14 +17,6 @@ import WorldScreen from './screens/WorldScreen';
 import FocusSessionScreen from './screens/FocusSessionScreen';
 import ProfileScreen from './screens/ProfileScreen';
 
-function readStoredString(key, fallback) {
-  try {
-    return localStorage.getItem(key) || fallback;
-  } catch {
-    return fallback;
-  }
-}
-
 export default function App() {
   const [user, setUser] = useState(INITIAL_USER);
   const [subjects, setSubjects] = useState(INITIAL_SUBJECTS);
@@ -41,42 +24,6 @@ export default function App() {
   const [groups, setGroups] = useState(INITIAL_GROUPS);
   const [statsDays, setStatsDays] = useState(INITIAL_STATS_DAYS);
   const [posts, setPosts] = useState(INITIAL_POSTS);
-
-  // Whole-UI Theme & Custom Font state
-  const [bgHex, setBgHex] = useState(() => readStoredString('regain-bg-hex', DEFAULT_BG_HEX));
-  const [fontId, setFontId] = useState(() => readStoredString('regain-font-id', DEFAULT_FONT_ID));
-  const [customFontFamily, setCustomFontFamily] = useState(() =>
-    readStoredString('regain-custom-font', '')
-  );
-  const [fontStyle, setFontStyle] = useState(() => readStoredString('regain-font-style', 'normal'));
-  const [letterSpacing, setLetterSpacing] = useState(() =>
-    readStoredString('regain-letter-spacing', 'normal')
-  );
-  const [themeModalOpen, setThemeModalOpen] = useState(false);
-
-  const themeVars = useMemo(
-    () => buildThemeVars(bgHex, { fontId, customFontFamily, fontStyle, letterSpacing }),
-    [bgHex, fontId, customFontFamily, fontStyle, letterSpacing]
-  );
-
-  useEffect(() => {
-    if (fontId === 'custom' && customFontFamily.trim()) {
-      loadGoogleFontIfNeeded(customFontFamily);
-    }
-    const root = document.documentElement;
-    Object.entries(themeVars).forEach(([key, value]) => {
-      if (key.startsWith('--')) root.style.setProperty(key, value);
-    });
-    try {
-      localStorage.setItem('regain-bg-hex', bgHex);
-      localStorage.setItem('regain-font-id', fontId);
-      localStorage.setItem('regain-custom-font', customFontFamily);
-      localStorage.setItem('regain-font-style', fontStyle);
-      localStorage.setItem('regain-letter-spacing', letterSpacing);
-    } catch {
-      // ignore storage restrictions
-    }
-  }, [themeVars, bgHex, fontId, customFontFamily, fontStyle, letterSpacing]);
 
   // Navigation state
   const [activeTab, setActiveTab] = useState('home');
@@ -99,32 +46,6 @@ export default function App() {
     const t = setTimeout(() => setToast(null), 2500);
     return () => clearTimeout(t);
   }, [toast]);
-
-  const handleApplyCustomFont = (fontName) => {
-    loadGoogleFontIfNeeded(fontName);
-    setCustomFontFamily(fontName);
-    setFontId('custom');
-    showToast(`Font applied: ${fontName}`);
-  };
-
-  const handleCyclePreset = () => {
-    const curBgIdx = BG_PRESETS.findIndex((b) => b.hex.toLowerCase() === bgHex.toLowerCase());
-    const nextBg = BG_PRESETS[(curBgIdx + 1) % BG_PRESETS.length];
-    const curFontIdx = FONT_PRESETS.findIndex((f) => f.id === fontId);
-    const nextFont = FONT_PRESETS[(curFontIdx + 1) % FONT_PRESETS.length];
-    setBgHex(nextBg.hex);
-    setFontId(nextFont.id);
-    showToast(`${nextBg.name} · ${nextFont.name}`);
-  };
-
-  const handleResetTheme = () => {
-    setBgHex(DEFAULT_BG_HEX);
-    setFontId(DEFAULT_FONT_ID);
-    setCustomFontFamily('');
-    setFontStyle('normal');
-    setLetterSpacing('normal');
-    showToast('Reset to Editorial Cream · Playfair');
-  };
 
   // Live 1-second timer tick for active focus session
   useEffect(() => {
@@ -345,16 +266,15 @@ export default function App() {
               top: 14,
               left: '50%',
               transform: 'translateX(-50%)',
-              backgroundColor: 'var(--accent-primary)',
+              backgroundColor: '#181E1A',
               color: '#FFFFFF',
               padding: '9px 16px',
               borderRadius: 9999,
-              fontSize: 12,
-              fontWeight: 600,
+              fontSize: 12.5,
+              fontWeight: 500,
               zIndex: 60,
-              boxShadow: '0 8px 20px rgba(0,0,0,0.24)',
+              boxShadow: '0 8px 20px rgba(0,0,0,0.22)',
               whiteSpace: 'nowrap',
-              border: '1px solid rgba(255,255,255,0.16)',
             }}
           >
             {toast.message}
@@ -383,8 +303,6 @@ export default function App() {
               })
             }
             onEndSession={handleEndFocusSession}
-            bgHex={bgHex}
-            onOpenThemeModal={() => setThemeModalOpen(true)}
           />
         ) : selectedSubject ? (
           <SubjectDetailScreen
@@ -393,8 +311,6 @@ export default function App() {
             onBack={() => setSelectedSubjectId(null)}
             onStartFocus={handleStartFocus}
             onShowToast={showToast}
-            bgHex={bgHex}
-            onOpenThemeModal={() => setThemeModalOpen(true)}
           />
         ) : selectedGroup ? (
           <GroupChatScreen
@@ -405,8 +321,6 @@ export default function App() {
             onJoinFocusSession={(subjId) => handleStartFocus(subjId, 50, true)}
             onToggleMute={handleToggleMuteGroup}
             onShowToast={showToast}
-            bgHex={bgHex}
-            onOpenThemeModal={() => setThemeModalOpen(true)}
           />
         ) : activeTab === 'home' ? (
           <HomeScreen
@@ -418,8 +332,6 @@ export default function App() {
             onOpenProfile={() => handleSelectTab('profile')}
             activeSession={activeSession}
             onResumeActiveSession={() => setFocusOverlayOpen(true)}
-            bgHex={bgHex}
-            onOpenThemeModal={() => setThemeModalOpen(true)}
           />
         ) : activeTab === 'groups' ? (
           <GroupsScreen
@@ -427,9 +339,6 @@ export default function App() {
             subjects={subjects}
             onSelectGroup={(id) => setSelectedGroupId(id)}
             onCreateGroup={handleCreateGroup}
-            bgHex={bgHex}
-            isDarkBg={themeVars.isDark}
-            onOpenThemeModal={() => setThemeModalOpen(true)}
           />
         ) : activeTab === 'world' ? (
           <WorldScreen
@@ -443,8 +352,6 @@ export default function App() {
             onCreatePost={handleCreatePost}
             onOpenProfile={() => handleSelectTab('profile')}
             onShowToast={showToast}
-            bgHex={bgHex}
-            onOpenThemeModal={() => setThemeModalOpen(true)}
           />
         ) : activeTab === 'stats' ? (
           <StatsScreen
@@ -453,9 +360,6 @@ export default function App() {
             statsDays={statsDays}
             onSelectSubject={(id) => setSelectedSubjectId(id)}
             onShowToast={showToast}
-            bgHex={bgHex}
-            isDarkBg={themeVars.isDark}
-            onOpenThemeModal={() => setThemeModalOpen(true)}
           />
         ) : (
           <ProfileScreen
@@ -476,14 +380,6 @@ export default function App() {
               }))
             }
             onSelectSubject={(id) => setSelectedSubjectId(id)}
-            bgHex={bgHex}
-            fontId={fontId}
-            customFontFamily={customFontFamily}
-            fontStyle={fontStyle}
-            letterSpacing={letterSpacing}
-            onOpenThemeModal={() => setThemeModalOpen(true)}
-            onCyclePreset={handleCyclePreset}
-            onResetTheme={handleResetTheme}
           />
         )}
 
@@ -491,24 +387,6 @@ export default function App() {
         {showBottomNav && (
           <BottomNav activeTab={activeTab} onSelectTab={handleSelectTab} />
         )}
-
-        {/* Appearance & Font Modal */}
-        <ThemeStyleModal
-          isOpen={themeModalOpen}
-          onClose={() => setThemeModalOpen(false)}
-          bgHex={bgHex}
-          fontId={fontId}
-          customFontFamily={customFontFamily}
-          fontStyle={fontStyle}
-          letterSpacing={letterSpacing}
-          onSelectBgHex={setBgHex}
-          onSelectFontId={setFontId}
-          onApplyCustomFont={handleApplyCustomFont}
-          onSelectFontStyle={setFontStyle}
-          onSelectLetterSpacing={setLetterSpacing}
-          onCyclePreset={handleCyclePreset}
-          onResetTheme={handleResetTheme}
-        />
       </main>
     </div>
   );

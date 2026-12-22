@@ -6,7 +6,6 @@ import {
   SubjectIcon,
   Avatar,
   Hourglass,
-  ThemeTriggerButton,
 } from '../components/Icons';
 import { formatMinutesParts, formatMinutesCompact } from '../data/initialData';
 
@@ -16,8 +15,6 @@ export default function SubjectDetailScreen({
   onBack,
   onStartFocus,
   onShowToast,
-  bgHex,
-  onOpenThemeModal,
 }) {
   const [showInviteModal, setShowInviteModal] = useState(false);
   const [invitedIds, setInvitedIds] = useState([]);
@@ -44,12 +41,13 @@ export default function SubjectDetailScreen({
       <div className="scroll-area" style={{ padding: '16px 20px 168px' }}>
         {/* Header */}
         <header
-          className="relative flex items-center justify-between"
+          className="relative flex items-center justify-center"
           style={{ height: 42, marginBottom: 20 }}
         >
-          <BackButton onClick={onBack} />
+          <div style={{ position: 'absolute', left: 0 }}>
+            <BackButton onClick={onBack} />
+          </div>
           <RegainLogo size={30} />
-          <ThemeTriggerButton bgHex={bgHex} onClick={onOpenThemeModal} />
         </header>
 
         {/* Subject Badge + Title */}
@@ -60,12 +58,12 @@ export default function SubjectDetailScreen({
               width: 38,
               height: 38,
               borderRadius: 11,
-              backgroundColor: 'var(--accent-badge-soft)',
+              backgroundColor: subject.badgeBg,
             }}
           >
-            <SubjectIcon icon={subject.icon} size={18} color="var(--accent-active-text)" />
+            <SubjectIcon icon={subject.icon} size={18} color="#244032" />
           </div>
-          <span className="tracking-label" style={{ color: 'var(--ink-500)' }}>
+          <span className="tracking-label" style={{ color: '#6E746E' }}>
             SUBJECT
           </span>
         </div>
@@ -76,7 +74,7 @@ export default function SubjectDetailScreen({
             fontSize: 38,
             fontWeight: 500,
             letterSpacing: '-0.02em',
-            color: 'var(--ink-900)',
+            color: '#181E1A',
             margin: '0 0 22px 0',
             lineHeight: 1.08,
           }}
@@ -135,11 +133,11 @@ export default function SubjectDetailScreen({
         <div className="flex items-baseline justify-between" style={{ marginBottom: 10 }}>
           <h2
             className="font-serif-display"
-            style={{ fontSize: 21, fontWeight: 500, margin: 0, color: 'var(--ink-900)' }}
+            style={{ fontSize: 21, fontWeight: 500, margin: 0, color: '#181E1A' }}
           >
             Friends studying this
           </h2>
-          <span className="tracking-label" style={{ color: 'var(--ink-500)', fontSize: 10.5 }}>
+          <span className="tracking-label" style={{ color: '#6E746E', fontSize: 10.5 }}>
             {liveCount} LIVE
           </span>
         </div>
@@ -160,7 +158,7 @@ export default function SubjectDetailScreen({
                   backgroundColor: item.color,
                 }}
               />
-              <span style={{ fontSize: 11.5, color: 'var(--ink-500)' }}>{item.label}</span>
+              <span style={{ fontSize: 11.5, color: '#6E746E' }}>{item.label}</span>
             </div>
           ))}
         </div>
@@ -186,7 +184,7 @@ export default function SubjectDetailScreen({
                   padding: '15px 18px',
                   borderBottom:
                     idx < subjectFriends.length - 1
-                      ? '1px solid var(--border-subtle)'
+                      ? '1px solid rgba(24,30,26,0.06)'
                       : 'none',
                   opacity: displayStatus === 'offline' ? 0.72 : 1,
                 }}
@@ -199,7 +197,7 @@ export default function SubjectDetailScreen({
                     status={displayStatus}
                   />
                   <div>
-                    <div style={{ fontSize: 14.5, fontWeight: 600, color: 'var(--ink-900)' }}>
+                    <div style={{ fontSize: 14.5, fontWeight: 600, color: '#181E1A' }}>
                       {friend.name}
                     </div>
                     <div
@@ -207,10 +205,10 @@ export default function SubjectDetailScreen({
                         fontSize: 12.5,
                         marginTop: 2,
                         color: isStudyingThis
-                          ? '#4EAD7D'
+                          ? '#2E6F4E'
                           : isStudyingOther
-                          ? '#C8943A'
-                          : 'var(--ink-400)',
+                          ? '#B5832E'
+                          : '#8A8E88',
                         fontWeight: isStudyingThis ? 500 : 400,
                       }}
                     >
@@ -227,13 +225,13 @@ export default function SubjectDetailScreen({
                   <div className="text-right">
                     <div
                       className="font-serif-display"
-                      style={{ fontSize: 17, fontWeight: 600, color: 'var(--ink-900)' }}
+                      style={{ fontSize: 17, fontWeight: 600, color: '#181E1A' }}
                     >
                       {formatMinutesCompact(friend.focusedMinutes)}
                     </div>
                     <div
                       className="tracking-label"
-                      style={{ fontSize: 9, color: 'var(--ink-400)', marginTop: 2 }}
+                      style={{ fontSize: 9, color: '#8A8E88', marginTop: 2 }}
                     >
                       FOCUSED
                     </div>
@@ -252,9 +250,9 @@ export default function SubjectDetailScreen({
           left: 0,
           right: 0,
           bottom: 0,
-          backgroundColor: 'var(--bg-cream-glass)',
+          backgroundColor: 'rgba(246, 244, 236, 0.94)',
           backdropFilter: 'blur(12px)',
-          borderTop: '1px solid var(--border-subtle)',
+          borderTop: '1px solid rgba(24,30,26,0.08)',
           padding: '14px 20px 22px',
           display: 'flex',
           flexDirection: 'column',
@@ -263,16 +261,10 @@ export default function SubjectDetailScreen({
         }}
       >
         <button
-          onClick={() =>
-            onStartFocus(
-              subject.id,
-              subject.defaultSessionMinutes,
-              subject.id === 'physics'
-            )
-          }
+          onClick={() => onStartFocus(subject.id, subject.defaultSessionMinutes, subject.id === 'physics')}
           className="btn-press w-full flex items-center justify-center gap-2.5 border-none"
           style={{
-            backgroundColor: 'var(--accent-primary)',
+            backgroundColor: '#244032',
             color: '#FFFFFF',
             padding: '15px 20px',
             borderRadius: 16,
@@ -289,13 +281,13 @@ export default function SubjectDetailScreen({
           onClick={() => setShowInviteModal(true)}
           className="btn-press w-full flex items-center justify-center gap-2"
           style={{
-            backgroundColor: 'var(--surface-white)',
-            color: 'var(--accent-active-text)',
+            backgroundColor: '#FAF9F5',
+            color: '#244032',
             padding: '14px 20px',
             borderRadius: 16,
             fontSize: 14,
             fontWeight: 600,
-            border: '1px solid var(--border-strong)',
+            border: '1px solid rgba(24,30,26,0.12)',
           }}
         >
           <UserPlus size={16} />
@@ -313,8 +305,7 @@ export default function SubjectDetailScreen({
           <div
             className="w-full animate-slide-up"
             style={{
-              backgroundColor: 'var(--bg-cream)',
-              color: 'var(--ink-900)',
+              backgroundColor: '#F6F4EC',
               borderTopLeftRadius: 28,
               borderTopRightRadius: 28,
               padding: '20px 22px 26px',
@@ -323,7 +314,7 @@ export default function SubjectDetailScreen({
           >
             <div className="flex items-center justify-between" style={{ marginBottom: 14 }}>
               <div>
-                <p className="tracking-label" style={{ color: 'var(--ink-500)', margin: '0 0 4px 0' }}>
+                <p className="tracking-label" style={{ color: '#6E746E', margin: '0 0 4px 0' }}>
                   STUDY TOGETHER
                 </p>
                 <h3 className="font-serif-display" style={{ fontSize: 22, margin: 0 }}>
@@ -337,8 +328,8 @@ export default function SubjectDetailScreen({
                   width: 34,
                   height: 34,
                   borderRadius: '9999px',
-                  backgroundColor: 'var(--bg-cream-deep)',
-                  color: 'var(--ink-900)',
+                  backgroundColor: '#E8E4D8',
+                  color: '#181E1A',
                 }}
               >
                 <X size={17} />
@@ -355,14 +346,14 @@ export default function SubjectDetailScreen({
                     style={{
                       padding: '11px 14px',
                       borderBottom:
-                        i < friends.length - 1 ? '1px solid var(--border-subtle)' : 'none',
+                        i < friends.length - 1 ? '1px solid rgba(24,30,26,0.06)' : 'none',
                     }}
                   >
                     <div className="flex items-center gap-3">
                       <Avatar src={friend.avatar} name={friend.name} size={36} status={friend.status} />
                       <div>
                         <div style={{ fontSize: 13.5, fontWeight: 600 }}>{friend.name}</div>
-                        <div style={{ fontSize: 11.5, color: 'var(--ink-500)' }}>
+                        <div style={{ fontSize: 11.5, color: '#6E746E' }}>
                           {friend.status === 'studying'
                             ? `Studying ${friend.subjectName}`
                             : 'Offline'}
@@ -375,8 +366,8 @@ export default function SubjectDetailScreen({
                       style={{
                         padding: '7px 12px',
                         borderRadius: 9999,
-                        backgroundColor: isInvited ? 'var(--accent-badge-soft)' : 'var(--accent-primary)',
-                        color: isInvited ? 'var(--accent-active-text)' : '#FFFFFF',
+                        backgroundColor: isInvited ? '#E9EFEA' : '#244032',
+                        color: isInvited ? '#244032' : '#FFFFFF',
                         fontSize: 12,
                         fontWeight: 600,
                       }}
@@ -402,7 +393,7 @@ export default function SubjectDetailScreen({
               }}
               className="btn-press w-full flex items-center justify-center gap-2 border-none"
               style={{
-                backgroundColor: 'var(--accent-primary)',
+                backgroundColor: '#181E1A',
                 color: '#FFFFFF',
                 padding: '13px 18px',
                 borderRadius: 9999,

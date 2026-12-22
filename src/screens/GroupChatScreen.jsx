@@ -11,7 +11,7 @@ import {
   Bell,
   X,
 } from 'lucide-react';
-import { BackButton, SubjectIcon, Avatar, ThemeTriggerButton } from '../components/Icons';
+import { BackButton, SubjectIcon, Avatar } from '../components/Icons';
 import { formatMinutesCompact } from '../data/initialData';
 
 const QUICK_EMOJIS = ['🙌', '🔥', '📚', '💡', '✅', '👏'];
@@ -24,8 +24,6 @@ export default function GroupChatScreen({
   onJoinFocusSession,
   onToggleMute,
   onShowToast,
-  bgHex,
-  onOpenThemeModal,
 }) {
   const [draft, setDraft] = useState('');
   const [showEmojiPicker, setShowEmojiPicker] = useState(false);
@@ -52,19 +50,19 @@ export default function GroupChatScreen({
   return (
     <div
       className="relative flex-1 flex flex-col overflow-hidden"
-      style={{ backgroundColor: 'var(--bg-cream)' }}
+      style={{ backgroundColor: '#F6F4EC' }}
     >
       {/* Top Bar */}
       <div
         style={{
-          backgroundColor: 'var(--bg-cream-glass)',
-          borderBottom: '1px solid var(--border-subtle)',
+          backgroundColor: 'rgba(246, 244, 236, 0.96)',
+          borderBottom: '1px solid rgba(24,30,26,0.06)',
           padding: '14px 16px 12px',
           zIndex: 10,
         }}
       >
         <div
-          className="flex items-center justify-between gap-2"
+          className="flex items-center justify-between gap-2.5"
           style={{ marginBottom: 12 }}
         >
           <div className="flex items-center gap-2.5" style={{ minWidth: 0 }}>
@@ -84,10 +82,10 @@ export default function GroupChatScreen({
               <h1
                 className="font-serif-display truncate"
                 style={{
-                  fontSize: 17,
+                  fontSize: 18,
                   fontWeight: 600,
                   margin: 0,
-                  color: 'var(--ink-900)',
+                  color: '#181E1A',
                   lineHeight: 1.15,
                 }}
               >
@@ -102,32 +100,29 @@ export default function GroupChatScreen({
                     backgroundColor: group.onlineCount > 0 ? '#5CC68E' : '#C6C2B7',
                   }}
                 />
-                <span className="truncate" style={{ fontSize: 11, color: 'var(--ink-500)' }}>
-                  {group.onlineCount} active · {group.memberCount} members
+                <span style={{ fontSize: 11.5, color: '#6E746E' }}>
+                  {group.onlineCount} active now · {group.memberCount} members
                 </span>
               </div>
             </div>
           </div>
 
-          <div className="flex items-center gap-1.5 shrink-0">
-            <ThemeTriggerButton bgHex={bgHex} onClick={onOpenThemeModal} />
-            <button
-              onClick={() => setShowInfo(true)}
-              aria-label="Group info"
-              className="btn-press flex items-center justify-center shrink-0"
-              style={{
-                width: 36,
-                height: 36,
-                borderRadius: '9999px',
-                backgroundColor: 'var(--surface-white)',
-                border: '1px solid var(--border-subtle)',
-                boxShadow: '0 2px 8px rgba(24,30,26,0.05)',
-                color: 'var(--accent-active-text)',
-              }}
-            >
-              <Info size={16} />
-            </button>
-          </div>
+          <button
+            onClick={() => setShowInfo(true)}
+            aria-label="Group info"
+            className="btn-press flex items-center justify-center shrink-0"
+            style={{
+              width: 38,
+              height: 38,
+              borderRadius: '9999px',
+              backgroundColor: '#FFFFFF',
+              border: '1px solid rgba(24,30,26,0.06)',
+              boxShadow: '0 2px 8px rgba(24,30,26,0.05)',
+              color: '#244032',
+            }}
+          >
+            <Info size={17} />
+          </button>
         </div>
 
         {/* Today & All-time Stat Pills */}
@@ -135,7 +130,7 @@ export default function GroupChatScreen({
           <div
             className="flex items-center justify-between"
             style={{
-              backgroundColor: 'var(--accent-primary)',
+              backgroundColor: '#244032',
               color: '#FFFFFF',
               padding: '10px 14px',
               borderRadius: 14,
@@ -159,12 +154,12 @@ export default function GroupChatScreen({
               borderRadius: 14,
             }}
           >
-            <span className="tracking-label" style={{ fontSize: 9.5, color: 'var(--ink-500)' }}>
+            <span className="tracking-label" style={{ fontSize: 9.5, color: '#7B807A' }}>
               ALL-TIME
             </span>
             <span
               className="font-serif-display"
-              style={{ fontSize: 16.5, fontWeight: 600, color: 'var(--ink-900)' }}
+              style={{ fontSize: 16.5, fontWeight: 600, color: '#181E1A' }}
             >
               {formatMinutesCompact(group.allTimeMinutes)}
             </span>
@@ -175,7 +170,7 @@ export default function GroupChatScreen({
       {/* Chat Messages Area */}
       <div className="scroll-area" style={{ padding: '14px 16px 12px' }}>
         <div className="text-center" style={{ marginBottom: 16 }}>
-          <span className="tracking-label" style={{ fontSize: 10, color: 'var(--ink-400)' }}>
+          <span className="tracking-label" style={{ fontSize: 10, color: '#8A8E88' }}>
             TODAY · 13:40
           </span>
         </div>
@@ -188,7 +183,7 @@ export default function GroupChatScreen({
                   <div
                     className="flex items-center gap-3"
                     style={{
-                      backgroundColor: 'var(--bg-cream-deep)',
+                      backgroundColor: '#ECE8DD',
                       padding: '10px 16px',
                       borderRadius: 16,
                     }}
@@ -199,17 +194,17 @@ export default function GroupChatScreen({
                         width: 28,
                         height: 28,
                         borderRadius: '9999px',
-                        backgroundColor: 'var(--accent-primary)',
+                        backgroundColor: '#244032',
                         color: '#FFFFFF',
                       }}
                     >
                       <Check size={14} strokeWidth={2.5} />
                     </div>
                     <div>
-                      <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--ink-900)' }}>
+                      <div style={{ fontSize: 13, fontWeight: 600, color: '#181E1A' }}>
                         {msg.title}
                       </div>
-                      <div style={{ fontSize: 11.5, color: 'var(--ink-500)' }}>{msg.subtitle}</div>
+                      <div style={{ fontSize: 11.5, color: '#6E746E' }}>{msg.subtitle}</div>
                     </div>
                   </div>
                 </div>
@@ -234,7 +229,7 @@ export default function GroupChatScreen({
                   <div
                     style={{
                       maxWidth: '78%',
-                      backgroundColor: 'var(--accent-primary)',
+                      backgroundColor: '#244032',
                       color: '#FFFFFF',
                       padding: '11px 16px',
                       borderRadius: 20,
@@ -247,7 +242,7 @@ export default function GroupChatScreen({
                     {msg.text}
                   </div>
                   {msg.statusLabel && (
-                    <span style={{ fontSize: 10.5, color: 'var(--ink-400)', marginTop: 4, marginRight: 4 }}>
+                    <span style={{ fontSize: 10.5, color: '#8A8E88', marginTop: 4, marginRight: 4 }}>
                       {msg.statusLabel}
                     </span>
                   )}
@@ -262,7 +257,7 @@ export default function GroupChatScreen({
                   <div
                     style={{
                       fontSize: 11.5,
-                      color: 'var(--ink-500)',
+                      color: '#6E746E',
                       marginBottom: 4,
                       marginLeft: 2,
                     }}
@@ -293,7 +288,7 @@ export default function GroupChatScreen({
                       borderBottomLeftRadius: 6,
                       fontSize: 14,
                       lineHeight: 1.42,
-                      color: 'var(--ink-900)',
+                      color: '#181E1A',
                     }}
                   >
                     {msg.text}
@@ -317,15 +312,15 @@ export default function GroupChatScreen({
               >
                 <span
                   className="typing-dot-1"
-                  style={{ width: 6, height: 6, borderRadius: '9999px', backgroundColor: 'var(--ink-900)' }}
+                  style={{ width: 6, height: 6, borderRadius: '9999px', backgroundColor: '#181E1A' }}
                 />
                 <span
                   className="typing-dot-2"
-                  style={{ width: 6, height: 6, borderRadius: '9999px', backgroundColor: 'var(--ink-500)' }}
+                  style={{ width: 6, height: 6, borderRadius: '9999px', backgroundColor: '#5A615C' }}
                 />
                 <span
                   className="typing-dot-3"
-                  style={{ width: 6, height: 6, borderRadius: '9999px', backgroundColor: 'var(--ink-400)' }}
+                  style={{ width: 6, height: 6, borderRadius: '9999px', backgroundColor: '#B5B8B3' }}
                 />
               </div>
             </div>
@@ -336,12 +331,12 @@ export default function GroupChatScreen({
       </div>
 
       {/* Live Focus Banner + Composer */}
-      <div style={{ padding: '6px 14px 16px', backgroundColor: 'var(--bg-cream)' }}>
+      <div style={{ padding: '6px 14px 16px', backgroundColor: '#F6F4EC' }}>
         <div
           onClick={() => onJoinFocusSession(group.subjectId || 'physics')}
           className="btn-press flex items-center justify-between"
           style={{
-            backgroundColor: 'var(--accent-primary)',
+            backgroundColor: '#244032',
             color: '#FFFFFF',
             padding: '12px 14px',
             borderRadius: 16,
@@ -369,7 +364,7 @@ export default function GroupChatScreen({
                   height: 9,
                   borderRadius: '9999px',
                   backgroundColor: '#67D49A',
-                  border: '1.5px solid var(--accent-primary)',
+                  border: '1.5px solid #244032',
                 }}
               />
             </div>
@@ -391,19 +386,19 @@ export default function GroupChatScreen({
           <div
             className="flex items-center justify-between"
             style={{
-              backgroundColor: 'var(--accent-badge-soft)',
+              backgroundColor: '#E9EFEA',
               padding: '6px 12px',
               borderRadius: 12,
               marginBottom: 8,
               fontSize: 12,
-              color: 'var(--accent-active-text)',
+              color: '#244032',
             }}
           >
             <span>📎 physics-notes.jpg attached</span>
             <button
               onClick={() => setAttachPhoto(false)}
               className="border-none bg-transparent btn-press"
-              style={{ color: 'var(--accent-active-text)', fontWeight: 600 }}
+              style={{ color: '#244032', fontWeight: 600 }}
             >
               Remove
             </button>
@@ -444,9 +439,9 @@ export default function GroupChatScreen({
               width: 42,
               height: 42,
               borderRadius: '9999px',
-              backgroundColor: attachPhoto ? 'var(--accent-primary)' : 'var(--surface-white)',
-              color: attachPhoto ? '#FFFFFF' : 'var(--ink-900)',
-              border: '1px solid var(--border-subtle)',
+              backgroundColor: attachPhoto ? '#244032' : '#FFFFFF',
+              color: attachPhoto ? '#FFFFFF' : '#181E1A',
+              border: '1px solid rgba(24,30,26,0.08)',
             }}
           >
             <ImageIcon size={18} />
@@ -455,8 +450,8 @@ export default function GroupChatScreen({
           <div
             className="flex-1 flex items-center"
             style={{
-              backgroundColor: 'var(--surface-white)',
-              border: '1px solid var(--border-subtle)',
+              backgroundColor: '#FFFFFF',
+              border: '1px solid rgba(24,30,26,0.08)',
               borderRadius: 9999,
               padding: '4px 12px 4px 16px',
               height: 44,
@@ -468,14 +463,14 @@ export default function GroupChatScreen({
               onChange={(e) => setDraft(e.target.value)}
               placeholder="Message the group"
               className="flex-1 border-none outline-none bg-transparent"
-              style={{ fontSize: 14, color: 'var(--ink-900)', minWidth: 0 }}
+              style={{ fontSize: 14, color: '#181E1A', minWidth: 0 }}
             />
             <button
               type="button"
               onClick={() => setShowEmojiPicker((v) => !v)}
               aria-label="Insert emoji"
               className="btn-press border-none bg-transparent flex items-center justify-center"
-              style={{ color: showEmojiPicker ? 'var(--accent-active-text)' : 'var(--ink-400)', padding: 4 }}
+              style={{ color: showEmojiPicker ? '#244032' : '#8A8E88', padding: 4 }}
             >
               <Smile size={19} />
             </button>
@@ -489,7 +484,7 @@ export default function GroupChatScreen({
               width: 44,
               height: 44,
               borderRadius: '9999px',
-              backgroundColor: 'var(--accent-primary)',
+              backgroundColor: '#244032',
               color: '#FFFFFF',
               boxShadow: '0 4px 12px rgba(36, 64, 50, 0.2)',
             }}
@@ -509,8 +504,7 @@ export default function GroupChatScreen({
           <div
             className="w-full animate-slide-up"
             style={{
-              backgroundColor: 'var(--bg-cream)',
-              color: 'var(--ink-900)',
+              backgroundColor: '#F6F4EC',
               borderTopLeftRadius: 28,
               borderTopRightRadius: 28,
               padding: '20px 22px 28px',
@@ -519,7 +513,7 @@ export default function GroupChatScreen({
           >
             <div className="flex items-center justify-between" style={{ marginBottom: 16 }}>
               <div>
-                <p className="tracking-label" style={{ color: 'var(--ink-500)', margin: '0 0 4px 0' }}>
+                <p className="tracking-label" style={{ color: '#6E746E', margin: '0 0 4px 0' }}>
                   GROUP DETAILS
                 </p>
                 <h3 className="font-serif-display" style={{ fontSize: 22, margin: 0 }}>
@@ -533,8 +527,8 @@ export default function GroupChatScreen({
                   width: 34,
                   height: 34,
                   borderRadius: '9999px',
-                  backgroundColor: 'var(--bg-cream-deep)',
-                  color: 'var(--ink-900)',
+                  backgroundColor: '#E8E4D8',
+                  color: '#181E1A',
                 }}
               >
                 <X size={17} />
@@ -548,14 +542,14 @@ export default function GroupChatScreen({
                   className="flex items-center justify-between"
                   style={{
                     padding: '10px 14px',
-                    borderBottom: idx < 3 ? '1px solid var(--border-subtle)' : 'none',
+                    borderBottom: idx < 3 ? '1px solid rgba(24,30,26,0.06)' : 'none',
                   }}
                 >
                   <div className="flex items-center gap-2.5">
                     <Avatar src={member.avatar} name={member.name} size={34} status={member.status} />
                     <span style={{ fontSize: 13.5, fontWeight: 500 }}>{member.name}</span>
                   </div>
-                  <span style={{ fontSize: 11.5, color: 'var(--ink-500)' }}>
+                  <span style={{ fontSize: 11.5, color: '#6E746E' }}>
                     {member.status === 'studying' ? 'Active now' : 'Member'}
                   </span>
                 </div>
@@ -571,8 +565,8 @@ export default function GroupChatScreen({
               }}
               className="btn-press w-full flex items-center justify-center gap-2 border-none"
               style={{
-                backgroundColor: group.isMuted ? 'var(--accent-primary)' : 'var(--bg-cream-deep)',
-                color: group.isMuted ? '#FFFFFF' : 'var(--ink-900)',
+                backgroundColor: group.isMuted ? '#244032' : '#ECE8DC',
+                color: group.isMuted ? '#FFFFFF' : '#181E1A',
                 padding: '13px 18px',
                 borderRadius: 9999,
                 fontSize: 13.5,

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Search, Plus, Image as ImageIcon, Timer, X } from 'lucide-react';
-import { RegainLogo, SubjectIcon, ThemeTriggerButton } from '../components/Icons';
+import { RegainLogo, SubjectIcon } from '../components/Icons';
 import { formatMinutesCompact } from '../data/initialData';
 
 const FILTERS = ['ALL', 'LIVE', 'ADMIN', 'MUTED'];
@@ -10,9 +10,6 @@ export default function GroupsScreen({
   subjects,
   onSelectGroup,
   onCreateGroup,
-  bgHex,
-  isDarkBg,
-  onOpenThemeModal,
 }) {
   const [activeFilter, setActiveFilter] = useState('ALL');
   const [searchOpen, setSearchOpen] = useState(false);
@@ -52,28 +49,25 @@ export default function GroupsScreen({
         {/* Header */}
         <header className="flex items-center justify-between" style={{ marginBottom: 22 }}>
           <RegainLogo size={32} />
-          <div className="flex items-center gap-2">
-            <ThemeTriggerButton bgHex={bgHex} onClick={onOpenThemeModal} />
-            <button
-              onClick={() => {
-                setSearchOpen((v) => !v);
-                if (searchOpen) setSearchQuery('');
-              }}
-              aria-label="Search study groups"
-              className="btn-press flex items-center justify-center"
-              style={{
-                width: 40,
-                height: 40,
-                borderRadius: '9999px',
-                backgroundColor: searchOpen ? 'var(--accent-primary)' : 'var(--surface-white)',
-                color: searchOpen ? '#FFFFFF' : 'var(--ink-900)',
-                border: '1px solid var(--border-subtle)',
-                boxShadow: '0 2px 10px rgba(24,30,26,0.06)',
-              }}
-            >
-              {searchOpen ? <X size={17} /> : <Search size={17} />}
-            </button>
-          </div>
+          <button
+            onClick={() => {
+              setSearchOpen((v) => !v);
+              if (searchOpen) setSearchQuery('');
+            }}
+            aria-label="Search study groups"
+            className="btn-press flex items-center justify-center"
+            style={{
+              width: 40,
+              height: 40,
+              borderRadius: '9999px',
+              backgroundColor: searchOpen ? '#244032' : '#FFFFFF',
+              color: searchOpen ? '#FFFFFF' : '#181E1A',
+              border: '1px solid rgba(24,30,26,0.06)',
+              boxShadow: '0 2px 10px rgba(24,30,26,0.06)',
+            }}
+          >
+            {searchOpen ? <X size={17} /> : <Search size={17} />}
+          </button>
         </header>
 
         {/* Search Bar */}
@@ -87,12 +81,12 @@ export default function GroupsScreen({
               autoFocus
               className="w-full outline-none"
               style={{
-                backgroundColor: 'var(--surface-white)',
-                border: '1px solid var(--border-strong)',
+                backgroundColor: '#FFFFFF',
+                border: '1px solid rgba(24,30,26,0.1)',
                 borderRadius: 14,
                 padding: '11px 14px',
                 fontSize: 13.5,
-                color: 'var(--ink-900)',
+                color: '#181E1A',
               }}
             />
           </div>
@@ -109,7 +103,7 @@ export default function GroupsScreen({
                 backgroundColor: '#67C992',
               }}
             />
-            <span className="tracking-label" style={{ color: 'var(--ink-500)' }}>
+            <span className="tracking-label" style={{ color: '#6E746E' }}>
               {displayOnline} MEMBERS ONLINE NOW
             </span>
           </div>
@@ -120,7 +114,7 @@ export default function GroupsScreen({
               fontWeight: 500,
               letterSpacing: '-0.02em',
               margin: 0,
-              color: 'var(--ink-900)',
+              color: '#181E1A',
             }}
           >
             Study Groups
@@ -139,8 +133,8 @@ export default function GroupsScreen({
                 style={{
                   padding: '9px 15px',
                   borderRadius: 9999,
-                  backgroundColor: active ? 'var(--accent-pill-dark)' : 'var(--surface-white)',
-                  color: active ? (isDarkBg ? '#111A15' : '#FFFFFF') : 'var(--ink-500)',
+                  backgroundColor: active ? '#181E1A' : '#FFFFFF',
+                  color: active ? '#FFFFFF' : '#6E746E',
                   fontSize: 10.5,
                   boxShadow: active ? 'none' : '0 2px 8px rgba(24,30,26,0.04)',
                 }}
@@ -156,7 +150,7 @@ export default function GroupsScreen({
           {filteredGroups.length === 0 ? (
             <div
               className="card-surface rounded-3xl text-center"
-              style={{ padding: '34px 20px', color: 'var(--ink-500)', fontSize: 13.5 }}
+              style={{ padding: '34px 20px', color: '#6E746E', fontSize: 13.5 }}
             >
               No groups match this filter.
             </div>
@@ -192,7 +186,7 @@ export default function GroupsScreen({
                           fontSize: 19,
                           fontWeight: 500,
                           margin: 0,
-                          color: 'var(--ink-900)',
+                          color: '#181E1A',
                         }}
                       >
                         {group.name}
@@ -201,8 +195,8 @@ export default function GroupsScreen({
                         <span
                           className="inline-flex items-center gap-1.5 shrink-0 tracking-label"
                           style={{
-                            backgroundColor: 'var(--accent-badge-soft)',
-                            color: 'var(--accent-active-text)',
+                            backgroundColor: '#EDF6F0',
+                            color: '#2B6C4B',
                             padding: '4px 9px',
                             borderRadius: 9999,
                             fontSize: 9.5,
@@ -223,13 +217,13 @@ export default function GroupsScreen({
 
                     <p
                       className="truncate flex items-center gap-1"
-                      style={{ fontSize: 13, color: 'var(--ink-500)', margin: 0 }}
+                      style={{ fontSize: 13, color: '#6E746E', margin: 0 }}
                     >
-                      <strong style={{ color: 'var(--ink-900)', fontWeight: 600 }}>
+                      <strong style={{ color: '#2B312D', fontWeight: 600 }}>
                         {group.previewSender}:
                       </strong>
                       {group.previewHasPhoto && (
-                        <ImageIcon size={13} color="var(--ink-500)" style={{ flexShrink: 0 }} />
+                        <ImageIcon size={13} color="#6E746E" style={{ flexShrink: 0 }} />
                       )}
                       <span className="truncate">{group.previewText}</span>
                     </p>
@@ -240,7 +234,7 @@ export default function GroupsScreen({
                 <div
                   style={{
                     height: 1,
-                    backgroundColor: 'var(--border-subtle)',
+                    backgroundColor: 'rgba(24,30,26,0.06)',
                     marginBottom: 12,
                   }}
                 />
@@ -255,14 +249,14 @@ export default function GroupsScreen({
                         backgroundColor: group.onlineCount > 0 ? '#5CC68E' : '#C6C2B7',
                       }}
                     />
-                    <span style={{ fontWeight: 600, color: 'var(--ink-900)' }}>
+                    <span style={{ fontWeight: 600, color: '#181E1A' }}>
                       {group.onlineCount} online
                     </span>
-                    <span style={{ color: 'var(--ink-400)' }}>of {group.memberCount}</span>
+                    <span style={{ color: '#8A8E88' }}>of {group.memberCount}</span>
                   </div>
 
-                  <div className="flex items-center gap-1.5" style={{ color: 'var(--ink-700)' }}>
-                    <Timer size={13} color="var(--ink-700)" />
+                  <div className="flex items-center gap-1.5" style={{ color: '#585E58' }}>
+                    <Timer size={13} color="#585E58" />
                     <span style={{ fontWeight: 500 }}>
                       {formatMinutesCompact(group.todayMinutes)} today
                     </span>
@@ -284,14 +278,14 @@ export default function GroupsScreen({
           className="btn-press inline-flex items-center gap-2"
           style={{
             pointerEvents: 'auto',
-            backgroundColor: 'var(--accent-primary)',
+            backgroundColor: '#244032',
             color: '#FFFFFF',
             padding: '13px 22px',
             borderRadius: 16,
             fontSize: 11.5,
             fontWeight: 600,
             letterSpacing: '0.13em',
-            border: '2.5px solid var(--bg-cream)',
+            border: '2.5px solid #F6F4EC',
             boxShadow: '0 10px 26px rgba(20, 39, 29, 0.28)',
           }}
         >
@@ -311,8 +305,7 @@ export default function GroupsScreen({
             onSubmit={handleCreateSubmit}
             className="w-full animate-slide-up"
             style={{
-              backgroundColor: 'var(--bg-cream)',
-              color: 'var(--ink-900)',
+              backgroundColor: '#F6F4EC',
               borderTopLeftRadius: 28,
               borderTopRightRadius: 28,
               padding: '20px 22px 26px',
@@ -321,7 +314,7 @@ export default function GroupsScreen({
           >
             <div className="flex items-center justify-between" style={{ marginBottom: 16 }}>
               <div>
-                <p className="tracking-label" style={{ color: 'var(--ink-500)', margin: '0 0 4px 0' }}>
+                <p className="tracking-label" style={{ color: '#6E746E', margin: '0 0 4px 0' }}>
                   NEW COHORT
                 </p>
                 <h3 className="font-serif-display" style={{ fontSize: 22, margin: 0 }}>
@@ -336,8 +329,8 @@ export default function GroupsScreen({
                   width: 34,
                   height: 34,
                   borderRadius: '9999px',
-                  backgroundColor: 'var(--bg-cream-deep)',
-                  color: 'var(--ink-900)',
+                  backgroundColor: '#E8E4D8',
+                  color: '#181E1A',
                 }}
               >
                 <X size={17} />
@@ -346,7 +339,7 @@ export default function GroupsScreen({
 
             <label
               className="tracking-label"
-              style={{ display: 'block', color: 'var(--ink-500)', marginBottom: 6 }}
+              style={{ display: 'block', color: '#6E746E', marginBottom: 6 }}
             >
               GROUP NAME
             </label>
@@ -358,9 +351,8 @@ export default function GroupsScreen({
               placeholder="e.g. Quantum Mechanics Prep"
               className="w-full outline-none"
               style={{
-                backgroundColor: 'var(--surface-white)',
-                color: 'var(--ink-900)',
-                border: '1px solid var(--border-strong)',
+                backgroundColor: '#FFFFFF',
+                border: '1px solid rgba(24,30,26,0.1)',
                 borderRadius: 14,
                 padding: '12px 14px',
                 fontSize: 14,
@@ -370,7 +362,7 @@ export default function GroupsScreen({
 
             <label
               className="tracking-label"
-              style={{ display: 'block', color: 'var(--ink-500)', marginBottom: 8 }}
+              style={{ display: 'block', color: '#6E746E', marginBottom: 8 }}
             >
               SUBJECT FOCUS
             </label>
@@ -386,9 +378,9 @@ export default function GroupsScreen({
                     style={{
                       padding: '9px 13px',
                       borderRadius: 12,
-                      border: active ? '1.5px solid var(--accent-primary)' : '1px solid var(--border-subtle)',
-                      backgroundColor: active ? 'var(--accent-primary)' : 'var(--surface-white)',
-                      color: active ? '#FFFFFF' : 'var(--ink-900)',
+                      border: active ? '1.5px solid #244032' : '1px solid rgba(24,30,26,0.08)',
+                      backgroundColor: active ? '#244032' : '#FFFFFF',
+                      color: active ? '#FFFFFF' : '#181E1A',
                       fontSize: 13,
                       fontWeight: 500,
                     }}
@@ -396,7 +388,7 @@ export default function GroupsScreen({
                     <SubjectIcon
                       icon={subj.icon}
                       size={15}
-                      color={active ? '#96E0BA' : 'var(--accent-active-text)'}
+                      color={active ? '#96E0BA' : '#244032'}
                     />
                     {subj.name}
                   </button>
@@ -408,7 +400,7 @@ export default function GroupsScreen({
               type="submit"
               className="btn-press w-full border-none"
               style={{
-                backgroundColor: 'var(--accent-primary)',
+                backgroundColor: '#244032',
                 color: '#FFFFFF',
                 padding: '14px 20px',
                 borderRadius: 9999,

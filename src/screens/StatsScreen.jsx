@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Calendar } from 'lucide-react';
-import { RegainLogo, Flame, Trophy, Gauge, ThemeTriggerButton } from '../components/Icons';
+import { RegainLogo, Flame, Trophy, Gauge } from '../components/Icons';
 import { formatMinutesParts, formatMinutesCompact } from '../data/initialData';
 
 export default function StatsScreen({
@@ -9,9 +9,6 @@ export default function StatsScreen({
   statsDays,
   onSelectSubject,
   onShowToast,
-  bgHex,
-  isDarkBg,
-  onOpenThemeModal,
 }) {
   const [selectedDayId, setSelectedDayId] = useState('today');
   const [chartType, setChartType] = useState('Pie');
@@ -67,53 +64,50 @@ export default function StatsScreen({
         {/* Header */}
         <header className="flex items-center justify-between" style={{ marginBottom: 24 }}>
           <RegainLogo size={32} />
-          <div className="flex items-center gap-2">
-            <ThemeTriggerButton bgHex={bgHex} onClick={onOpenThemeModal} />
-            <button
-              onClick={() => {
-                setSelectedDayId('today');
-                onShowToast('Showing week of Oct 8 – Oct 14');
-              }}
-              aria-label="Jump to today"
-              className="btn-press flex items-center justify-center"
-              style={{
-                width: 40,
-                height: 40,
-                borderRadius: '9999px',
-                backgroundColor: 'var(--surface-white)',
-                border: '1px solid var(--border-subtle)',
-                boxShadow: '0 2px 10px rgba(24,30,26,0.05)',
-                color: 'var(--ink-900)',
-              }}
-            >
-              <Calendar size={17} />
-            </button>
-          </div>
+          <button
+            onClick={() => {
+              setSelectedDayId('today');
+              onShowToast('Showing week of Oct 8 – Oct 14');
+            }}
+            aria-label="Jump to today"
+            className="btn-press flex items-center justify-center"
+            style={{
+              width: 40,
+              height: 40,
+              borderRadius: '9999px',
+              backgroundColor: '#FFFFFF',
+              border: '1px solid rgba(24,30,26,0.06)',
+              boxShadow: '0 2px 10px rgba(24,30,26,0.05)',
+              color: '#181E1A',
+            }}
+          >
+            <Calendar size={17} />
+          </button>
         </header>
 
         {/* Big Daily Focus Header */}
         <section style={{ marginBottom: 22 }}>
-          <p className="tracking-label" style={{ color: 'var(--ink-500)', margin: '0 0 6px 0' }}>
+          <p className="tracking-label" style={{ color: '#6E746E', margin: '0 0 6px 0' }}>
             {selectedDay.label}
           </p>
           <div
             className="font-serif-display flex items-baseline"
-            style={{ lineHeight: 1, marginBottom: 10, color: 'var(--ink-900)' }}
+            style={{ lineHeight: 1, marginBottom: 10, color: '#181E1A' }}
           >
             <span style={{ fontSize: 48, fontWeight: 500 }}>{h}</span>
             <span
               style={{
                 fontSize: 27,
-                color: 'var(--ink-500)',
+                color: '#7B807A',
                 margin: '0 5px 0 2px',
               }}
             >
               h
             </span>
             <span style={{ fontSize: 48, fontWeight: 500 }}>{mPadded}</span>
-            <span style={{ fontSize: 27, color: 'var(--ink-500)', marginLeft: 2 }}>m</span>
+            <span style={{ fontSize: 27, color: '#7B807A', marginLeft: 2 }}>m</span>
           </div>
-          <p style={{ fontSize: 13, color: 'var(--ink-500)', margin: '0 0 10px 0' }}>
+          <p style={{ fontSize: 13, color: '#6E746E', margin: '0 0 10px 0' }}>
             of {Math.round(goalMinutes / 60)}h goal · {goalPct}%
           </p>
           <div
@@ -121,7 +115,7 @@ export default function StatsScreen({
               width: '100%',
               height: 4,
               borderRadius: 9999,
-              backgroundColor: 'var(--track-muted)',
+              backgroundColor: '#E5E1D4',
               overflow: 'hidden',
             }}
           >
@@ -130,7 +124,7 @@ export default function StatsScreen({
                 width: `${goalPct}%`,
                 height: '100%',
                 borderRadius: 9999,
-                backgroundColor: 'var(--accent-active-text)',
+                backgroundColor: '#244032',
                 transition: 'width 0.35s ease',
               }}
             />
@@ -153,9 +147,9 @@ export default function StatsScreen({
                   width: 96,
                   padding: '14px 10px',
                   borderRadius: 18,
-                  border: active ? 'none' : '1px solid var(--border-subtle)',
-                  backgroundColor: active ? 'var(--accent-pill-dark)' : 'var(--surface-white)',
-                  color: active ? (isDarkBg ? '#111A15' : '#FFFFFF') : 'var(--ink-900)',
+                  border: active ? 'none' : '1px solid rgba(24,30,26,0.06)',
+                  backgroundColor: active ? '#181E1A' : '#FFFFFF',
+                  color: active ? '#FFFFFF' : '#181E1A',
                   boxShadow: active
                     ? '0 8px 20px rgba(24,30,26,0.16)'
                     : '0 2px 10px rgba(24,30,26,0.04)',
@@ -165,11 +159,7 @@ export default function StatsScreen({
                   className="tracking-label"
                   style={{
                     fontSize: 9.5,
-                    color: active
-                      ? isDarkBg
-                        ? 'rgba(17,26,21,0.72)'
-                        : 'rgba(255,255,255,0.65)'
-                      : 'var(--ink-400)',
+                    color: active ? 'rgba(255,255,255,0.65)' : '#8A8E88',
                     marginBottom: 4,
                   }}
                 >
@@ -184,11 +174,7 @@ export default function StatsScreen({
                 <span
                   style={{
                     fontSize: 11.5,
-                    color: active
-                      ? isDarkBg
-                        ? 'rgba(17,26,21,0.82)'
-                        : 'rgba(255,255,255,0.78)'
-                      : 'var(--ink-500)',
+                    color: active ? 'rgba(255,255,255,0.78)' : '#6E746E',
                     marginTop: 4,
                   }}
                 >
@@ -204,11 +190,11 @@ export default function StatsScreen({
           <div className="flex items-baseline justify-between" style={{ marginBottom: 12 }}>
             <h2
               className="font-serif-display"
-              style={{ fontSize: 21, fontWeight: 500, margin: 0, color: 'var(--ink-900)' }}
+              style={{ fontSize: 21, fontWeight: 500, margin: 0, color: '#181E1A' }}
             >
               Time per subject
             </h2>
-            <span className="tracking-label" style={{ color: 'var(--ink-500)', fontSize: 10 }}>
+            <span className="tracking-label" style={{ color: '#7B807A', fontSize: 10 }}>
               {selectedDay.label}
             </span>
           </div>
@@ -234,18 +220,18 @@ export default function StatsScreen({
                           backgroundColor: row.color,
                         }}
                       />
-                      <span style={{ fontSize: 14, fontWeight: 500, color: 'var(--ink-900)' }}>
+                      <span style={{ fontSize: 14, fontWeight: 500, color: '#181E1A' }}>
                         {row.name}
                       </span>
                     </div>
                     <div className="flex items-baseline gap-2.5">
-                      <span style={{ fontSize: 12, color: 'var(--ink-400)' }}>{row.dayPct}%</span>
+                      <span style={{ fontSize: 12, color: '#8A8E88' }}>{row.dayPct}%</span>
                       <span
                         className="font-serif-display"
                         style={{
                           fontSize: 15.5,
                           fontWeight: 600,
-                          color: 'var(--ink-900)',
+                          color: '#181E1A',
                           minWidth: 46,
                           textAlign: 'right',
                         }}
@@ -259,7 +245,7 @@ export default function StatsScreen({
                       width: '100%',
                       height: 5,
                       borderRadius: 9999,
-                      backgroundColor: 'var(--track-muted)',
+                      backgroundColor: '#F0EDE3',
                       overflow: 'hidden',
                     }}
                   >
@@ -284,11 +270,11 @@ export default function StatsScreen({
           <div className="flex items-baseline justify-between" style={{ marginBottom: 12 }}>
             <h2
               className="font-serif-display"
-              style={{ fontSize: 21, fontWeight: 500, margin: 0, color: 'var(--ink-900)' }}
+              style={{ fontSize: 21, fontWeight: 500, margin: 0, color: '#181E1A' }}
             >
               This week
             </h2>
-            <span className="tracking-label" style={{ color: 'var(--ink-500)', fontSize: 10.5 }}>
+            <span className="tracking-label" style={{ color: '#7B807A', fontSize: 10.5 }}>
               {weeklyParts.h}H {weeklyParts.mPadded}M
             </span>
           </div>
@@ -312,8 +298,8 @@ export default function StatsScreen({
                   style={{
                     padding: '9px 0',
                     borderRadius: 9999,
-                    backgroundColor: active ? 'var(--accent-primary)' : 'transparent',
-                    color: active ? '#FFFFFF' : 'var(--ink-500)',
+                    backgroundColor: active ? '#244032' : 'transparent',
+                    color: active ? '#FFFFFF' : '#6E746E',
                     fontSize: 13,
                     fontWeight: active ? 600 : 500,
                   }}
@@ -369,7 +355,7 @@ export default function StatsScreen({
                           <path
                             d={d}
                             fill={slice.color}
-                            stroke="var(--surface-white)"
+                            stroke="#FFFFFF"
                             strokeWidth="2.5"
                             style={{ transition: 'all 0.2s ease' }}
                           />
@@ -397,18 +383,18 @@ export default function StatsScreen({
                   >
                     <span
                       className="font-serif-display"
-                      style={{ fontSize: 22, fontWeight: 600, color: 'var(--ink-900)' }}
+                      style={{ fontSize: 22, fontWeight: 600, color: '#181E1A' }}
                     >
                       {activeSlice
                         ? formatMinutesCompact(activeSlice.weeklyMinutes)
                         : `${weeklyParts.h}h ${weeklyParts.mPadded}m`}
                     </span>
-                    <span style={{ fontSize: 11.5, color: 'var(--ink-500)', marginTop: 2 }}>
+                    <span style={{ fontSize: 11.5, color: '#7B807A', marginTop: 2 }}>
                       {activeSlice ? activeSlice.name : 'this week'}
                     </span>
                   </div>
                 </div>
-                <p style={{ fontSize: 11, color: 'var(--ink-400)', margin: '8px 0 0 0' }}>
+                <p style={{ fontSize: 11, color: '#8A8E88', margin: '8px 0 0 0' }}>
                   Tap any slice to inspect subject hours
                 </p>
               </>
@@ -479,22 +465,22 @@ export default function StatsScreen({
                 width: 36,
                 height: 36,
                 borderRadius: 11,
-                backgroundColor: 'var(--accent-badge-soft)',
+                backgroundColor: '#E9EFEA',
                 marginBottom: 16,
               }}
             >
-              <Trophy size={16} color="var(--accent-active-text)" />
+              <Trophy size={16} color="#244032" />
             </div>
-            <p className="tracking-label" style={{ fontSize: 9.5, color: 'var(--ink-500)', margin: '0 0 6px 0' }}>
+            <p className="tracking-label" style={{ fontSize: 9.5, color: '#7B807A', margin: '0 0 6px 0' }}>
               BEST DAY
             </p>
             <div
               className="font-serif-display"
-              style={{ fontSize: 22, fontWeight: 600, color: 'var(--ink-900)', marginBottom: 4 }}
+              style={{ fontSize: 22, fontWeight: 600, color: '#181E1A', marginBottom: 4 }}
             >
               {formatMinutesCompact(user.bestDay.durationMinutes)}
             </div>
-            <p style={{ fontSize: 12, color: 'var(--ink-400)', margin: 0 }}>
+            <p style={{ fontSize: 12, color: '#8A8E88', margin: 0 }}>
               {user.bestDay.dateLabel}
             </p>
           </div>
@@ -506,22 +492,22 @@ export default function StatsScreen({
                 width: 36,
                 height: 36,
                 borderRadius: 11,
-                backgroundColor: 'var(--surface-chip)',
+                backgroundColor: '#F6EFE3',
                 marginBottom: 16,
               }}
             >
               <Gauge size={16} color="#B8873E" />
             </div>
-            <p className="tracking-label" style={{ fontSize: 9.5, color: 'var(--ink-500)', margin: '0 0 6px 0' }}>
+            <p className="tracking-label" style={{ fontSize: 9.5, color: '#7B807A', margin: '0 0 6px 0' }}>
               DAILY AVERAGE
             </p>
             <div
               className="font-serif-display"
-              style={{ fontSize: 22, fontWeight: 600, color: 'var(--ink-900)', marginBottom: 4 }}
+              style={{ fontSize: 22, fontWeight: 600, color: '#181E1A', marginBottom: 4 }}
             >
               {formatMinutesCompact(user.dailyAverageMinutes)}
             </div>
-            <p style={{ fontSize: 12, color: 'var(--ink-400)', margin: 0 }}>Last 30 days</p>
+            <p style={{ fontSize: 12, color: '#8A8E88', margin: 0 }}>Last 30 days</p>
           </div>
         </div>
       </div>
@@ -573,7 +559,7 @@ function WeeklyBarChart({ days, selectedDayId, onSelectDay }) {
               <span
                 style={{
                   fontSize: 10,
-                  color: active ? 'var(--accent-active-text)' : 'var(--ink-500)',
+                  color: active ? '#244032' : '#7B807A',
                   fontWeight: active ? 700 : 500,
                   marginBottom: 6,
                 }}
@@ -585,7 +571,7 @@ function WeeklyBarChart({ days, selectedDayId, onSelectDay }) {
                   width: '72%',
                   height: pct,
                   borderRadius: '10px 10px 4px 4px',
-                  backgroundColor: active ? 'var(--accent-primary)' : '#96E0BA',
+                  backgroundColor: active ? '#244032' : '#96E0BA',
                   transition: 'height 0.3s ease, background-color 0.2s ease',
                 }}
               />
@@ -594,7 +580,7 @@ function WeeklyBarChart({ days, selectedDayId, onSelectDay }) {
                 style={{
                   fontSize: 9.5,
                   marginTop: 8,
-                  color: active ? 'var(--ink-900)' : 'var(--ink-400)',
+                  color: active ? '#181E1A' : '#8A8E88',
                 }}
               >
                 {d.dayNumber}
@@ -640,27 +626,20 @@ function WeeklyLineChart({ days }) {
         <path
           d={linePath}
           fill="none"
-          stroke="var(--accent-active-text)"
+          stroke="#244032"
           strokeWidth="2.5"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
         {pts.map((p) => (
           <g key={p.day.id}>
-            <circle
-              cx={p.x}
-              cy={p.y}
-              r="4.5"
-              fill="var(--accent-active-text)"
-              stroke="var(--surface-white)"
-              strokeWidth="2"
-            />
+            <circle cx={p.x} cy={p.y} r="4.5" fill="#244032" stroke="#FFFFFF" strokeWidth="2" />
             <text
               x={p.x}
               y={p.y - 10}
               textAnchor="middle"
               fontSize="9"
-              fill="var(--ink-500)"
+              fill="#5A615C"
               fontWeight="600"
             >
               {formatMinutesCompact(p.day.totalMinutes)}
@@ -670,7 +649,7 @@ function WeeklyLineChart({ days }) {
               y={h + 8}
               textAnchor="middle"
               fontSize="10"
-              fill="var(--ink-400)"
+              fill="#8A8E88"
               fontWeight="600"
             >
               {p.day.dayNumber}
